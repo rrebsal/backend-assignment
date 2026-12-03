@@ -7,6 +7,14 @@ const listAll = async () => {
   return rows;
 };
 
+const findByUsername = async username => {
+  const [rows] = await db.execute(
+    'SELECT user_id, username, password, email, user_level_id FROM Users WHERE username = ?',
+    [username]
+  );
+  return rows[0];
+};
+
 const findById = async id => {
   const [rows] = await db.execute(
     `SELECT ${FIELDS} FROM Users WHERE user_id = ?`,
@@ -40,4 +48,4 @@ const remove = async id => {
   return result.affectedRows;
 };
 
-module.exports = { listAll, findById, add, update, remove };
+module.exports = { listAll, findById, findByUsername, add, update, remove };

@@ -1,4 +1,7 @@
+const bcrypt = require('bcrypt');
 const userModel = require('../models/user-model');
+
+const SALT_ROUNDS = 10;
 
 const getUsers = async (req, res) => {
   res.json(await userModel.listAll());
@@ -19,7 +22,13 @@ const postUser = async (req, res) => {
       .status(400)
       .json({ message: 'username, password and email are required' });
   }
-  const id = await userModel.add({ username, password, email, user_level_id });
+  const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
+  const id = await userModel.add({
+    username,
+    password: passwordHash,
+    email,
+    user_level_id
+  });
   res
     .status(201)
     .json({ message: 'User added', user: await userModel.findById(id) });
@@ -48,4 +57,19 @@ const deleteUser = async (req, res) => {
   res.json({ message: 'User deleted' });
 };
 
-module.exports = { getUsers, getUserById, postUser, putUser, deleteUser };
+const login = async (req, res) => {
+  const { username, password } = req.body;
+  if (!username || !password) {
+    return res
+      .status(400)
+      .json({ message: 'username and password are required' });
+  }
+  const user = await userModel.findByUsername(username);
+  const match = user && (await bcrypt.compare(password, user.password));
+  if (!match) {
+    return res.status(401).json({ message: 'Invalid username or password' });
+  }
+  res.json({ message: 'Login successful', user_id: user.user_id });
+};
+
+module.exports = { getUsers, getUserById, postUser, putUser, deleteUser, login };

@@ -8,17 +8,22 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon index.js",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "apidoc": "apidoc -i routes -o docs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "apidoc": "^1.2.0",
     "eslint": "^10.13.0",
     "globals": "^17.13.0",
     "nodemon": "^3.1.14"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
     "multer": "^2.5.0",
     "mysql2": "^3.24.6",
     "pug": "^3.0.4"

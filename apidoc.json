@@ -1,0 +1,7 @@
+{
+  "name": "Aappi API",
+  "title": "Aappi API documentation",
+  "version": "1.0.0",
+  "description": "REST API for media items and users",
+  "url": "http://localhost:3000"
+}
